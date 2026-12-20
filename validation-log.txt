@@ -1,0 +1,13 @@
+DATA-LEVEL VALIDATION LOG
+Input: practice-data.csv
+Rule: Y = (reset == 0) AND (enable == 1) AND (input_a == 1) AND (input_b == 1)
+Records processed: 16
+Matches: 16
+Mismatches: 0
+Status: PASS
+
+V01 normal input: expected 1, observed 1, PASS
+V02 missing input_b: expected reject, observed INVALID_MISSING_INPUT, PASS
+V03 input_a=2: expected reject, observed INVALID_NON_BINARY_INPUT, PASS
+
+This is Python/data-level validation evidence, not evidence of an HDL simulator run.

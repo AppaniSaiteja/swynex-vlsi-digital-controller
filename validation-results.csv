@@ -1,0 +1,4 @@
+test_id,test_case,input_reset,input_enable,input_a,input_b,expected,observed,pass_fail,evidence
+V01,"Normal active case: R=0,E=1,A=1,B=1",0,1,1,1,1,1,PASS,Boolean rule evaluates to 1.
+V02,Missing input: input_b is blank,0,1,1,,Reject as invalid; do not substitute a value,INVALID_MISSING_INPUT,PASS,Completeness check detected blank input_b; no output generated.
+V03,Constraint violation: input_a=2,0,1,2,1,Reject as invalid; binary input must be 0 or 1,INVALID_NON_BINARY_INPUT,PASS,Domain check detected input_a=2; no output generated.

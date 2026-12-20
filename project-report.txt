@@ -1,0 +1,39 @@
+SWYNEX VLSI DESIGN INTERNSHIP — TASK 01
+SPECIFY LOGIC
+
+Objective:
+Specify a fictional digital controller from the supplied synthetic practice dataset.
+
+Boolean equation:
+Y_next = NOT(reset) AND enable AND input_a AND input_b
+
+Truth table:
+reset enable input_a input_b | output_y
+  0      0      0       0    |    0
+  0      0      0       1    |    0
+  0      0      1       0    |    0
+  0      0      1       1    |    0
+  0      1      0       0    |    0
+  0      1      0       1    |    0
+  0      1      1       0    |    0
+  0      1      1       1    |    1
+  1      0      0       0    |    0
+  1      0      0       1    |    0
+  1      0      1       0    |    0
+  1      0      1       1    |    0
+  1      1      0       0    |    0
+  1      1      0       1    |    0
+  1      1      1       0    |    0
+  1      1      1       1    |    0
+
+Clock/reset assumptions:
+No clock field or reset timing/polarity is supplied in the CSV. The RTL example assumes external clock, rising-edge sampling, active-high synchronous reset and reset priority. At a rising edge, reset=1 clears output_y; otherwise output_y captures enable AND input_a AND input_b.
+
+Validation:
+V01 normal active case: expected 1, observed 1, PASS.
+V02 missing input_b: expected rejection, observed INVALID_MISSING_INPUT, PASS.
+V03 input_a=2: expected rejection, observed INVALID_NON_BINARY_INPUT, PASS.
+All 16 practice records match expected_output.
+
+Limitations:
+The logic is inferred from fictional practice data. Clock frequency and detailed timing constraints are not supplied. See README.md for setup and reproduction instructions.
